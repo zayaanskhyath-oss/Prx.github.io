@@ -1,0 +1,651 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Revival — 2016 Roblox-style Template (Demo)</title>
+  <style>
+    /* Nostalgic 2016 Roblox-ish style (demo) */
+    :root{
+      --bg:#dcecff;
+      --panel:#ffffff;
+      --accent:#0b60d8;
+      --accent-dark:#064bb0;
+      --muted:#6b7680;
+      --danger:#d9534f;
+    }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: linear-gradient(180deg,var(--bg),#bfdbff); color:#12202b}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));box-shadow:0 6px 20px rgba(12,34,56,0.08)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(180deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(11,96,216,0.25)}
+    nav{display:flex;gap:10px}
+    button{cursor:pointer}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;font-weight:600}
+    .btn-ghost{background:transparent;border:2px solid rgba(0,0,0,0.05);padding:8px 12px;border-radius:8px}.container{max-width:1100px;margin:38px auto;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.panel{background:var(--panel);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(12,34,56,0.06)}
+
+.hero{display:flex;flex-direction:column;gap:12px;padding:28px}
+.hero h1{font-size:36px;margin:0}
+.tiles{display:flex;gap:12px;margin-top:6px}
+.tile{flex:1;padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#f1f7ff);text-align:center;box-shadow:0 6px 14px rgba(11,96,216,0.06)}
+
+form{display:flex;flex-direction:column;gap:10px}
+label{font-size:13px;color:var(--muted)}
+input,select{padding:10px;border-radius:8px;border:1px solid #e6eef9;background:#fbfdff}
+.muted{color:var(--muted);font-size:13px}
+
+.small{font-size:13px;color:var(--muted)}
+.user-card{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:8px;background:#f3f6fb;display:flex;align-items:center;justify-content:center}
+
+.admin-panel{display:none}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+footer{margin-top:28px;text-align:center;color:var(--muted)}
+
+/* mobile */
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  header{padding:12px}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <div style="font-weight:800">Revival</div>
+        <div class="small">A 2016-style Roblox revival template (demo)</div>
+      </div>
+    </div>
+    <nav>
+      <button id="nav-home" class="btn-ghost">Home</button>
+      <button id="nav-signup" class="btn-ghost">Sign up</button>
+      <button id="nav-login" class="btn">Log in</button>
+    </nav>
+  </header>  <main class="container">
+    <div class="grid">
+      <section class="panel">
+        <div id="page-home" class="page">
+          <div class="hero">
+            <h1>Welcome to Revival</h1>
+            <p class="muted">Nostalgia-styled revival hub. Create an account, log in, and join the community. <strong>This is a front-end demo — not secure for production.</strong></p>
+            <div class="tiles">
+              <div class="tile">
+                <div style="font-weight:700">Play</div>
+                <div class="small">Explore nostalgic experiences</div>
+              </div>
+              <div class="tile">
+                <div style="font-weight:700">Build</div>
+                <div class="small">Create and share places</div>
+              </div>
+              <div class="tile">
+                <div style="font-weight:700">Social</div>
+                <div class="small">Chat & friend players</div>
+              </div>
+            </div>
+          </div><div style="margin-top:18px">
+        <h3 style="margin:0 0 8px 0">Announcements</h3>
+        <div id="announcements" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+
+    <div id="page-signup" class="page" style="display:none">
+      <h2>Create an account</h2>
+      <form id="signup-form">
+        <div>
+          <label>Username</label>
+          <input id="su-username" required minlength="3" />
+        </div>
+        <div>
+          <label>Password</label>
+          <input id="su-password" type="password" required minlength="4" />
+        </div>
+        <div>
+          <label>Display name</label>
+          <input id="su-display" placeholder="How others will see you" />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button type="submit" class="btn">Create account</button>
+          <button type="button" id="back-to-home" class="btn-ghost">Cancel</button>
+        </div>
+        <div id="signup-msg" class="muted"></div>
+      </form>
+    </div>
+
+    <div id="page-login" class="page" style="display:none">
+      <h2>Log in</h2>
+      <form id="login-form">
+        <div>
+          <label>Username</label>
+          <input id="li-username" required />
+        </div>
+        <div>
+          <label>Password</label>
+          <input id="li-password" type="password" required />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button class="btn">Log in</button>
+          <button type="button" id="login-back" class="btn-ghost">Back</button>
+        </div>
+        <div id="login-msg" class="muted"></div>
+      </form>
+    </div>
+
+    <div id="page-dashboard" class="page" style="display:none">
+      <h2>Dashboard</h2>
+      <div id="dashboard-welcome" class="user-card"></div>
+      <div style="margin-top:12px">
+        <button id="logout" class="btn-ghost">Log out</button>
+      </div>
+      <div style="margin-top:12px" class="panel admin-panel" id="user-controls">
+        <!-- user controls visible to admins only -->
+        <h3>Admin quick tools</h3>
+        <div class="admin-actions">
+          <button id="open-admin" class="btn">Open Admin Panel</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <aside class="panel">
+    <div id="side-login" style="display:block">
+      <h3>Quick join</h3>
+      <p class="small">Make an account to become a member. This demo stores accounts locally (in your browser).</p>
+      <div style="margin-top:12px">
+        <button id="sidebar-signup" class="btn">Sign up</button>
+        <button id="sidebar-login" class="btn-ghost">Log in</button>
+      </div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h4>Top players</h4>
+      <div id="player-list" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h4>About this demo</h4>
+      <div class="small">This is a single-file front-end demo. For a real site you must run a server, use secure password hashing, and a database.</div>
+    </div>
+  </aside>
+</div>
+
+<!-- Admin Panel modal / page (hidden) -->
+<div id="admin-panel" class="panel" style="margin-top:18px;display:none">
+  <h2>Admin Panel</h2>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <div>
+      <label>Make announcement</label>
+      <input id="announce-text" placeholder="New announcement..." />
+      <div style="margin-top:8px"><button id="announce-btn" class="btn">Post</button></div>
+    </div>
+    <div style="flex:1">
+      <h4>User management</h4>
+      <div id="admin-users" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>Template demo — not production-ready. Change admin password in code. For production use: server, HTTPS, hashed passwords, DB.</div>
+</footer>
+
+  </main>  <script>
+    // ========== Simple front-end account system (DEMO ONLY) ===========
+    // Data storage keys
+    const STORAGE_KEYS = { USERS: 'revival_users_v1', ANN: 'revival_announcements_v1', SESSION: 'revival_session_v1' }
+
+    // Default admin user (change these creds before putting anywhere public)
+    const DEFAULT_ADMIN = { username: 'admin', password: btoa('admin123'), display:'Administrator', role:'admin', banned:false }
+
+    // Utility: load/save users
+    function loadUsers(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEYS.USERS)
+        if(!raw){
+          const base = [DEFAULT_ADMIN]
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(base))
+          return base
+        }
+        return JSON.parse(raw)
+      }catch(e){console.error('loadUsers',e);return [DEFAULT_ADMIN]}
+    }
+    function saveUsers(users){ localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)) }
+
+    function loadAnn(){ return JSON.parse(localStorage.getItem(STORAGE_KEYS.ANN) || '[]') }
+    function saveAnn(a){ localStorage.setItem(STORAGE_KEYS.ANN, JSON.stringify(a)) }
+
+    function setSession(user){ localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(user)) }
+    function clearSession(){ localStorage.removeItem(STORAGE_KEYS.SESSION) }
+    function getSession(){ return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || 'null') }
+
+    // UI helpers
+    function showPage(id){ document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block' }
+    function showAdminPanel(show){ document.getElementById('admin-panel').style.display = show ? 'block' : 'none' }
+
+    // Populate announcements and players
+    function renderAnnouncements(){ const box = document.getElementById('announcements'); box.innerHTML=''; const ann = loadAnn(); if(!ann.length) box.innerHTML='<div class="small">No announcements yet.</div>'; else ann.slice().reverse().forEach(a=>{ const el = document.createElement('div'); el.className='panel'; el.style.padding='10px'; el.innerHTML = `<strong>${a.title||'Announcement'}</strong><div class="small">${a.body}</div><div class="small">Posted: ${new Date(a.ts).toLocaleString()}</div>`; box.appendChild(el) }) }
+
+    function renderPlayers(){ const list = document.getElementById('player-list'); list.innerHTML=''; const users = loadUsers().filter(u=>!u.banned).slice(0,8); users.forEach(u=>{ const el = document.createElement('div'); el.className='user-card'; el.innerHTML = `<div class="avatar">${(u.display||u.username).charAt(0).toUpperCase()}</div><div><div style="font-weight:700">${u.display||u.username}</div><div class="small">Role: ${u.role||'player'}</div></div>`; list.appendChild(el) }) }
+
+    function renderAdminUsers(){ const container = document.getElementById('admin-users'); container.innerHTML=''; const users = loadUsers(); users.forEach((u,idx)=>{ const el = document.createElement('div'); el.className='panel'; el.style.padding='8px'; el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><strong>${u.display||u.username}</strong><div class="small">${u.username} — role: ${u.role||'player'} ${u.banned?'<span style="color:'+getComputedStyle(document.documentElement).getPropertyValue('--danger')+'">(BANNED)</span>':''}</div></div><div style="display:flex;gap:6px"><button data-idx="${idx}" class="promote btn-ghost">Promote</button><button data-idx="${idx}" class="ban btn-ghost">Ban</button></div></div>`; container.appendChild(el) })
+
+      // attach actions
+      container.querySelectorAll('.promote').forEach(btn=>btn.addEventListener('click', e=>{
+        const i = +e.currentTarget.dataset.idx
+        const usr = loadUsers()
+        usr[i].role = usr[i].role === 'admin' ? 'player' : 'admin'
+        saveUsers(usr)
+        renderAdminUsers(); renderPlayers()
+      }))
+      container.querySelectorAll('.ban').forEach(btn=>btn.addEventListener('click', e=>{
+        const i = +e.currentTarget.dataset.idx
+        const usr = loadUsers()
+        if(usr[i].username === 'admin'){ alert('Cannot ban default admin from demo. Change admin in code.'); return }
+        usr[i].banned = !usr[i].banned
+        saveUsers(usr)
+        renderAdminUsers(); renderPlayers()
+      }))
+    }
+
+    // Signup
+    document.getElementById('signup-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const username = document.getElementById('su-username').value.trim();
+      const password = document.getElementById('su-password').value;
+      const display = document.getElementById('su-display').value.trim() || username;
+      const users = loadUsers();
+      if(users.find(u=>u.username.toLowerCase() === username.toLowerCase())){ document.getElementById('signup-msg').textContent='Username already taken'; return }
+      const user = { username, password: btoa(password), display, role: 'player', banned:false }
+      users.push(user); saveUsers(users)
+      document.getElementById('signup-msg').textContent='Account created! You can now log in.'
+      document.getElementById('signup-form').reset()
+      renderPlayers()
+    })
+
+    document.getElementById('back-to-home').addEventListener('click', ()=>{ showPage('page-home') })
+    document.getElementById('sidebar-signup').addEventListener('click', ()=>{ showPage('page-signup') })
+    document.getElementById('sidebar-login').addEventListener('click', ()=>{ showPage('page-login') })
+
+    // Login
+    document.getElementById('login-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const username = document.getElementById('li-username').value.trim();
+      const password = document.getElementById('li-password').value;
+      const users = loadUsers();
+      const found = users.find(u=>u.username.toLowerCase() === username.toLowerCase())
+      if(!found){ document.getElementById('login-msg').textContent='No such user'; return }
+      if(found.banned){ document.getElementById('login-msg').textContent='This account has been banned.'; return }
+      if(found.password !== btoa(password)){ document.getElementById('login-msg').textContent='Invalid credentials'; return }
+      setSession({ username: found.username, role: found.role })
+      updateUIForSession();
+      showPage('page-dashboard')
+      document.getElementById('login-form').reset()
+    })
+
+    document.getElementById('logout').addEventListener('click', ()=>{ clearSession(); updateUIForSession(); showPage('page-home') })
+
+    // Admin features
+    document.getElementById('open-admin').addEventListener('click', ()=>{
+      const s = getSession(); if(!s || s.role !== 'admin'){ alert('Admin only'); return }
+      showAdminPanel(true); renderAdminUsers()
+    })
+
+    document.getElementById('announce-btn').addEventListener('click', ()=>{
+      const s = getSession(); if(!s || s.role!=='admin'){ alert('Admin only'); return }
+      const text = document.getElementById('announce-text').value.trim(); if(!text) return alert('Enter text')
+      const ann = loadAnn(); ann.push({ title:'Announcement', body:text, ts: Date.now() }); saveAnn(ann); document.getElementById('announce-text').value=''; renderAnnouncements()
+    })
+
+    // Navigation
+    document.getElementById('nav-home').addEventListener('click', ()=>{ showPage('page-home') })
+    document.getElementById('nav-signup').addEventListener('click', ()=>{ showPage('page-signup') })
+    document.getElementById('nav-login').addEventListener('click', ()=>{ showPage('page-login') })
+    document.getElementById('login-back').addEventListener('click', ()=>{ showPage('page-home') })
+
+    // Keep interface up to date based on session
+    function updateUIForSession(){ const s = getSession(); const welcome = document.getElementById('dashboard-welcome'); if(s){ welcome.innerHTML = `<div class="avatar">${s.username.charAt(0).toUpperCase()}</div><div><div style="font-weight:700">${s.username}</div><div class="small">Role: ${s.role}</div></div>`; document.getElementById('user-controls').style.display = s.role === 'admin' ? 'block' : 'none' } else { welcome.innerHTML = '<div class="small">Not logged in</div>'; document.getElementById('user-controls').style.display='none' } }
+
+    // Initial render
+    renderAnnouncements(); renderPlayers(); updateUIForSession();
+
+    // Helpful note in console
+    console.log('Revival demo loaded — this is a front-end demo. For a real site use a backend with hashed passwords and a database.')
+
+    // ---------- IMPORTANT SECURITY NOTES (displayed to developers) ----------
+    // - This demo stores credentials in browser localStorage and uses btoa() encoding only. This is NOT secure.
+    // - For production: implement server-side auth (e.g., Node/Express, bcrypt hashing, HTTPS), verify sessions with secure cookies or tokens, and store users in a database (Postgres, MongoDB, etc.).
+    // - Change the DEFAULT_ADMIN password in the code before sharing the file.
+    // -----------------------------------------------------------------------
+  </script></body>
+</html><!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Revival — 2016 Roblox-style Template (Demo)</title>
+  <style>
+    /* Nostalgic 2016 Roblox-ish style (demo) */
+    :root{
+      --bg:#dcecff;
+      --panel:#ffffff;
+      --accent:#0b60d8;
+      --accent-dark:#064bb0;
+      --muted:#6b7680;
+      --danger:#d9534f;
+    }
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: linear-gradient(180deg,var(--bg),#bfdbff); color:#12202b}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:linear-gradient(90deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));box-shadow:0 6px 20px rgba(12,34,56,0.08)}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(180deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(11,96,216,0.25)}
+    nav{display:flex;gap:10px}
+    button{cursor:pointer}
+    .btn{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;font-weight:600}
+    .btn-ghost{background:transparent;border:2px solid rgba(0,0,0,0.05);padding:8px 12px;border-radius:8px}.container{max-width:1100px;margin:38px auto;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.panel{background:var(--panel);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(12,34,56,0.06)}
+
+.hero{display:flex;flex-direction:column;gap:12px;padding:28px}
+.hero h1{font-size:36px;margin:0}
+.tiles{display:flex;gap:12px;margin-top:6px}
+.tile{flex:1;padding:14px;border-radius:10px;background:linear-gradient(180deg,#fff,#f1f7ff);text-align:center;box-shadow:0 6px 14px rgba(11,96,216,0.06)}
+
+form{display:flex;flex-direction:column;gap:10px}
+label{font-size:13px;color:var(--muted)}
+input,select{padding:10px;border-radius:8px;border:1px solid #e6eef9;background:#fbfdff}
+.muted{color:var(--muted);font-size:13px}
+
+.small{font-size:13px;color:var(--muted)}
+.user-card{display:flex;align-items:center;gap:12px}
+.avatar{width:48px;height:48px;border-radius:8px;background:#f3f6fb;display:flex;align-items:center;justify-content:center}
+
+.admin-panel{display:none}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+footer{margin-top:28px;text-align:center;color:var(--muted)}
+
+/* mobile */
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  header{padding:12px}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">R</div>
+      <div>
+        <div style="font-weight:800">Revival</div>
+        <div class="small">A 2016-style Roblox revival template (demo)</div>
+      </div>
+    </div>
+    <nav>
+      <button id="nav-home" class="btn-ghost">Home</button>
+      <button id="nav-signup" class="btn-ghost">Sign up</button>
+      <button id="nav-login" class="btn">Log in</button>
+    </nav>
+  </header>  <main class="container">
+    <div class="grid">
+      <section class="panel">
+        <div id="page-home" class="page">
+          <div class="hero">
+            <h1>Welcome to Revival</h1>
+            <p class="muted">Nostalgia-styled revival hub. Create an account, log in, and join the community. <strong>This is a front-end demo — not secure for production.</strong></p>
+            <div class="tiles">
+              <div class="tile">
+                <div style="font-weight:700">Play</div>
+                <div class="small">Explore nostalgic experiences</div>
+              </div>
+              <div class="tile">
+                <div style="font-weight:700">Build</div>
+                <div class="small">Create and share places</div>
+              </div>
+              <div class="tile">
+                <div style="font-weight:700">Social</div>
+                <div class="small">Chat & friend players</div>
+              </div>
+            </div>
+          </div><div style="margin-top:18px">
+        <h3 style="margin:0 0 8px 0">Announcements</h3>
+        <div id="announcements" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+
+    <div id="page-signup" class="page" style="display:none">
+      <h2>Create an account</h2>
+      <form id="signup-form">
+        <div>
+          <label>Username</label>
+          <input id="su-username" required minlength="3" />
+        </div>
+        <div>
+          <label>Password</label>
+          <input id="su-password" type="password" required minlength="4" />
+        </div>
+        <div>
+          <label>Display name</label>
+          <input id="su-display" placeholder="How others will see you" />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button type="submit" class="btn">Create account</button>
+          <button type="button" id="back-to-home" class="btn-ghost">Cancel</button>
+        </div>
+        <div id="signup-msg" class="muted"></div>
+      </form>
+    </div>
+
+    <div id="page-login" class="page" style="display:none">
+      <h2>Log in</h2>
+      <form id="login-form">
+        <div>
+          <label>Username</label>
+          <input id="li-username" required />
+        </div>
+        <div>
+          <label>Password</label>
+          <input id="li-password" type="password" required />
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <button class="btn">Log in</button>
+          <button type="button" id="login-back" class="btn-ghost">Back</button>
+        </div>
+        <div id="login-msg" class="muted"></div>
+      </form>
+    </div>
+
+    <div id="page-dashboard" class="page" style="display:none">
+      <h2>Dashboard</h2>
+      <div id="dashboard-welcome" class="user-card"></div>
+      <div style="margin-top:12px">
+        <button id="logout" class="btn-ghost">Log out</button>
+      </div>
+      <div style="margin-top:12px" class="panel admin-panel" id="user-controls">
+        <!-- user controls visible to admins only -->
+        <h3>Admin quick tools</h3>
+        <div class="admin-actions">
+          <button id="open-admin" class="btn">Open Admin Panel</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <aside class="panel">
+    <div id="side-login" style="display:block">
+      <h3>Quick join</h3>
+      <p class="small">Make an account to become a member. This demo stores accounts locally (in your browser).</p>
+      <div style="margin-top:12px">
+        <button id="sidebar-signup" class="btn">Sign up</button>
+        <button id="sidebar-login" class="btn-ghost">Log in</button>
+      </div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h4>Top players</h4>
+      <div id="player-list" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
+    </div>
+
+    <div style="margin-top:18px">
+      <h4>About this demo</h4>
+      <div class="small">This is a single-file front-end demo. For a real site you must run a server, use secure password hashing, and a database.</div>
+    </div>
+  </aside>
+</div>
+
+<!-- Admin Panel modal / page (hidden) -->
+<div id="admin-panel" class="panel" style="margin-top:18px;display:none">
+  <h2>Admin Panel</h2>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <div>
+      <label>Make announcement</label>
+      <input id="announce-text" placeholder="New announcement..." />
+      <div style="margin-top:8px"><button id="announce-btn" class="btn">Post</button></div>
+    </div>
+    <div style="flex:1">
+      <h4>User management</h4>
+      <div id="admin-users" style="display:flex;flex-direction:column;gap:8px;margin-top:6px"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>Template demo — not production-ready. Change admin password in code. For production use: server, HTTPS, hashed passwords, DB.</div>
+</footer>
+
+  </main>  <script>
+    // ========== Simple front-end account system (DEMO ONLY) ===========
+    // Data storage keys
+    const STORAGE_KEYS = { USERS: 'revival_users_v1', ANN: 'revival_announcements_v1', SESSION: 'revival_session_v1' }
+
+    // Default admin user (change these creds before putting anywhere public)
+    const DEFAULT_ADMIN = { username: 'admin', password: btoa('admin123'), display:'Administrator', role:'admin', banned:false }
+
+    // Utility: load/save users
+    function loadUsers(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEYS.USERS)
+        if(!raw){
+          const base = [DEFAULT_ADMIN]
+          localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(base))
+          return base
+        }
+        return JSON.parse(raw)
+      }catch(e){console.error('loadUsers',e);return [DEFAULT_ADMIN]}
+    }
+    function saveUsers(users){ localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users)) }
+
+    function loadAnn(){ return JSON.parse(localStorage.getItem(STORAGE_KEYS.ANN) || '[]') }
+    function saveAnn(a){ localStorage.setItem(STORAGE_KEYS.ANN, JSON.stringify(a)) }
+
+    function setSession(user){ localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(user)) }
+    function clearSession(){ localStorage.removeItem(STORAGE_KEYS.SESSION) }
+    function getSession(){ return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || 'null') }
+
+    // UI helpers
+    function showPage(id){ document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById(id).style.display='block' }
+    function showAdminPanel(show){ document.getElementById('admin-panel').style.display = show ? 'block' : 'none' }
+
+    // Populate announcements and players
+    function renderAnnouncements(){ const box = document.getElementById('announcements'); box.innerHTML=''; const ann = loadAnn(); if(!ann.length) box.innerHTML='<div class="small">No announcements yet.</div>'; else ann.slice().reverse().forEach(a=>{ const el = document.createElement('div'); el.className='panel'; el.style.padding='10px'; el.innerHTML = `<strong>${a.title||'Announcement'}</strong><div class="small">${a.body}</div><div class="small">Posted: ${new Date(a.ts).toLocaleString()}</div>`; box.appendChild(el) }) }
+
+    function renderPlayers(){ const list = document.getElementById('player-list'); list.innerHTML=''; const users = loadUsers().filter(u=>!u.banned).slice(0,8); users.forEach(u=>{ const el = document.createElement('div'); el.className='user-card'; el.innerHTML = `<div class="avatar">${(u.display||u.username).charAt(0).toUpperCase()}</div><div><div style="font-weight:700">${u.display||u.username}</div><div class="small">Role: ${u.role||'player'}</div></div>`; list.appendChild(el) }) }
+
+    function renderAdminUsers(){ const container = document.getElementById('admin-users'); container.innerHTML=''; const users = loadUsers(); users.forEach((u,idx)=>{ const el = document.createElement('div'); el.className='panel'; el.style.padding='8px'; el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div><strong>${u.display||u.username}</strong><div class="small">${u.username} — role: ${u.role||'player'} ${u.banned?'<span style="color:'+getComputedStyle(document.documentElement).getPropertyValue('--danger')+'">(BANNED)</span>':''}</div></div><div style="display:flex;gap:6px"><button data-idx="${idx}" class="promote btn-ghost">Promote</button><button data-idx="${idx}" class="ban btn-ghost">Ban</button></div></div>`; container.appendChild(el) })
+
+      // attach actions
+      container.querySelectorAll('.promote').forEach(btn=>btn.addEventListener('click', e=>{
+        const i = +e.currentTarget.dataset.idx
+        const usr = loadUsers()
+        usr[i].role = usr[i].role === 'admin' ? 'player' : 'admin'
+        saveUsers(usr)
+        renderAdminUsers(); renderPlayers()
+      }))
+      container.querySelectorAll('.ban').forEach(btn=>btn.addEventListener('click', e=>{
+        const i = +e.currentTarget.dataset.idx
+        const usr = loadUsers()
+        if(usr[i].username === 'admin'){ alert('Cannot ban default admin from demo. Change admin in code.'); return }
+        usr[i].banned = !usr[i].banned
+        saveUsers(usr)
+        renderAdminUsers(); renderPlayers()
+      }))
+    }
+
+    // Signup
+    document.getElementById('signup-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const username = document.getElementById('su-username').value.trim();
+      const password = document.getElementById('su-password').value;
+      const display = document.getElementById('su-display').value.trim() || username;
+      const users = loadUsers();
+      if(users.find(u=>u.username.toLowerCase() === username.toLowerCase())){ document.getElementById('signup-msg').textContent='Username already taken'; return }
+      const user = { username, password: btoa(password), display, role: 'player', banned:false }
+      users.push(user); saveUsers(users)
+      document.getElementById('signup-msg').textContent='Account created! You can now log in.'
+      document.getElementById('signup-form').reset()
+      renderPlayers()
+    })
+
+    document.getElementById('back-to-home').addEventListener('click', ()=>{ showPage('page-home') })
+    document.getElementById('sidebar-signup').addEventListener('click', ()=>{ showPage('page-signup') })
+    document.getElementById('sidebar-login').addEventListener('click', ()=>{ showPage('page-login') })
+
+    // Login
+    document.getElementById('login-form').addEventListener('submit', e=>{
+      e.preventDefault();
+      const username = document.getElementById('li-username').value.trim();
+      const password = document.getElementById('li-password').value;
+      const users = loadUsers();
+      const found = users.find(u=>u.username.toLowerCase() === username.toLowerCase())
+      if(!found){ document.getElementById('login-msg').textContent='No such user'; return }
+      if(found.banned){ document.getElementById('login-msg').textContent='This account has been banned.'; return }
+      if(found.password !== btoa(password)){ document.getElementById('login-msg').textContent='Invalid credentials'; return }
+      setSession({ username: found.username, role: found.role })
+      updateUIForSession();
+      showPage('page-dashboard')
+      document.getElementById('login-form').reset()
+    })
+
+    document.getElementById('logout').addEventListener('click', ()=>{ clearSession(); updateUIForSession(); showPage('page-home') })
+
+    // Admin features
+    document.getElementById('open-admin').addEventListener('click', ()=>{
+      const s = getSession(); if(!s || s.role !== 'admin'){ alert('Admin only'); return }
+      showAdminPanel(true); renderAdminUsers()
+    })
+
+    document.getElementById('announce-btn').addEventListener('click', ()=>{
+      const s = getSession(); if(!s || s.role!=='admin'){ alert('Admin only'); return }
+      const text = document.getElementById('announce-text').value.trim(); if(!text) return alert('Enter text')
+      const ann = loadAnn(); ann.push({ title:'Announcement', body:text, ts: Date.now() }); saveAnn(ann); document.getElementById('announce-text').value=''; renderAnnouncements()
+    })
+
+    // Navigation
+    document.getElementById('nav-home').addEventListener('click', ()=>{ showPage('page-home') })
+    document.getElementById('nav-signup').addEventListener('click', ()=>{ showPage('page-signup') })
+    document.getElementById('nav-login').addEventListener('click', ()=>{ showPage('page-login') })
+    document.getElementById('login-back').addEventListener('click', ()=>{ showPage('page-home') })
+
+    // Keep interface up to date based on session
+    function updateUIForSession(){ const s = getSession(); const welcome = document.getElementById('dashboard-welcome'); if(s){ welcome.innerHTML = `<div class="avatar">${s.username.charAt(0).toUpperCase()}</div><div><div style="font-weight:700">${s.username}</div><div class="small">Role: ${s.role}</div></div>`; document.getElementById('user-controls').style.display = s.role === 'admin' ? 'block' : 'none' } else { welcome.innerHTML = '<div class="small">Not logged in</div>'; document.getElementById('user-controls').style.display='none' } }
+
+    // Initial render
+    renderAnnouncements(); renderPlayers(); updateUIForSession();
+
+    // Helpful note in console
+    console.log('Revival demo loaded — this is a front-end demo. For a real site use a backend with hashed passwords and a database.')
+
+    // ---------- IMPORTANT SECURITY NOTES (displayed to developers) ----------
+    // - This demo stores credentials in browser localStorage and uses btoa() encoding only. This is NOT secure.
+    // - For production: implement server-side auth (e.g., Node/Express, bcrypt hashing, HTTPS), verify sessions with secure cookies or tokens, and store users in a database (Postgres, MongoDB, etc.).
+    // - Change the DEFAULT_ADMIN password in the code before sharing the file.
+    // -----------------------------------------------------------------------
+  </script></body>
+</html>
